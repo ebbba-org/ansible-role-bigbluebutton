@@ -148,6 +148,7 @@ bbb_fonts_base:
 bbb_config_web_base:
   bigbluebutton.web.serverURL: "https://{{ bbb_hostname }}"
   securitySalt: "{{ bbb_secret }}"
+  pageTokenSecret: "{{ ('pagetoken' + bbb_host_seed) | hash('sha256') }}"
   autoStartRecording: false
   disableRecordingDefault: "{{ not bbb_recording_enable }}"
   allowStartStopRecording: "{{ bbb_recording_enable }}"
